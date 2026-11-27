@@ -125,6 +125,8 @@ export function ExperienceSection() {
         const viewportStageHeight = window.innerHeight * 0.58;
         const overflow = Math.max(0, listHeight - viewportStageHeight + 60);
         setMaxScrollDistance(overflow);
+      } else {
+        setMaxScrollDistance(0);
       }
     };
 

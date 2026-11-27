@@ -4186,6 +4186,7 @@ html.dark .side-nav-social-link:hover {
     align-items: stretch;
     width: 100%;
     gap: clamp(0.65rem, 2vw, 1rem);
+    transform: none !important;
   }
 
   .projects-horizontal-card-wrap,
@@ -4369,22 +4370,172 @@ html.dark .side-nav-social-link:hover {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 680px) {
   .projects-horizontal-track,
   .cert-horizontal-track {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    transform: none !important;
+  }
+
+  .projects-horizontal-stage,
+  .cert-horizontal-stage {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .project-ref-card {
+    border-radius: 14px;
+    height: auto;
+    max-height: none;
   }
 
   .project-ref-card__body {
-    padding: 0.95rem;
+    padding: 1.05rem 1rem 1.15rem;
+  }
+
+  .project-ref-card__meta {
+    margin-bottom: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .project-ref-card__category {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    max-width: none;
+  }
+
+  .project-ref-card__year {
+    font-size: 0.72rem;
+  }
+
+  .project-ref-card__header {
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
   }
 
   .project-ref-card__title {
-    font-size: 1rem;
+    font-size: clamp(1rem, 4.2vw, 1.22rem);
+    line-height: 1.24;
+  }
+
+  .project-ref-card__actions {
+    gap: 0.35rem;
+  }
+
+  .project-ref-card__icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .project-ref-card__icon-btn svg {
+    width: 15px;
+    height: 15px;
   }
 
   .project-ref-card__desc {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    margin-bottom: 0.75rem;
+    -webkit-line-clamp: 3;
+  }
+
+  .project-ref-card__pills {
+    gap: 0.35rem;
+  }
+
+  .project-ref-pill {
+    padding: 0.28rem 0.52rem;
+    font-size: 0.66rem;
+  }
+
+  .cert-ref-card {
+    height: auto;
+    min-height: auto;
+    border-radius: 14px;
+    padding: 1.15rem 1.1rem;
+    gap: 0.85rem;
+  }
+
+  .cert-ref-card__visual {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.65rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .cert-ref-card__badge-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .cert-ref-card__badge-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cert-ref-card__meta-top {
+    gap: 0.4rem;
+  }
+
+  .cert-ref-card__category {
+    font-size: 0.62rem;
+    padding: 0.28rem 0.5rem;
+  }
+
+  .cert-ref-card__year {
+    font-size: 0.72rem;
+  }
+
+  .cert-ref-card__body {
+    gap: 0.65rem;
+  }
+
+  .cert-ref-card__title {
+    font-size: clamp(0.96rem, 3.8vw, 1.12rem);
+    line-height: 1.25;
+  }
+
+  .cert-ref-card__issuer {
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .cert-ref-card__desc {
     font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .cert-ref-card__action {
+    gap: 0.35rem;
+    padding: 0.52rem 0.8rem;
+    font-size: 0.72rem;
+  }
+
+  .cert-ref-card__action svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .case-modal__top h2 {
+    font-size: clamp(1.4rem, 6vw, 2.2rem);
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 360px) {
+  .project-ref-card__body {
+    padding: 0.95rem 0.85rem;
+  }
+
+  .project-ref-card__title {
+    font-size: 0.98rem;
+  }
+
+  .project-ref-card__desc {
+    font-size: 0.8rem;
   }
 
   .project-ref-pill {
@@ -4392,15 +4543,15 @@ html.dark .side-nav-social-link:hover {
   }
 
   .cert-ref-card {
-    padding: 1rem;
+    padding: 1rem 0.9rem;
   }
 
   .cert-ref-card__title {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
   }
 
   .cert-ref-card__desc {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 }
 

@@ -232,6 +232,8 @@ export function ProjectsSection({
         const stageWidth = trackRef.current.parentElement?.clientWidth || window.innerWidth * 0.55;
         const overflow = Math.max(0, trackWidth - stageWidth + 40);
         setMaxScrollDistance(overflow);
+      } else {
+        setMaxScrollDistance(0);
       }
     };
 
