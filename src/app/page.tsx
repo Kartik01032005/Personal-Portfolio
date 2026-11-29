@@ -38,15 +38,30 @@ import {
 
 const cinematicEasing = [0.22, 1, 0.36, 1];
 
+const heroReveal = (reduced: boolean | null | undefined, delay = 0) =>
+  reduced
+    ? {
+        initial: false,
+        animate: { opacity: 1, y: 0, scale: 1 },
+      }
+    : {
+        initial: { opacity: 0, y: 24, scale: 0.992 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        transition: { duration: 0.72, delay, ease: cinematicEasing as any },
+      };
+
 const reveal = (reduced: boolean | null | undefined, delay = 0) =>
   reduced
-    ? {}
+    ? {
+        initial: false,
+        animate: { opacity: 1, y: 0, scale: 1 },
+      }
     : {
-      initial: { opacity: 0, y: 28, scale: 0.992 },
-      whileInView: { opacity: 1, y: 0, scale: 1 },
-      viewport: { once: false, amount: 0.1, margin: "0px 0px -6% 0px" },
-      transition: { duration: 0.72, delay, ease: cinematicEasing as any },
-    };
+        initial: { opacity: 0, y: 28, scale: 0.992 },
+        whileInView: { opacity: 1, y: 0, scale: 1 },
+        viewport: { once: true, amount: 0.05 },
+        transition: { duration: 0.72, delay, ease: cinematicEasing as any },
+      };
 
 const headingWordVariants = {
   hidden: { opacity: 0, y: 24, scale: 0.88 },
@@ -352,13 +367,13 @@ export default function Home() {
             <div className="hero__texture" aria-hidden="true" />
             <div className="hero__grid-lines" aria-hidden="true" />
             <div className="hero__copy">
-              <motion.div {...reveal(reduced, 0.05)} className="status-pill">
+              <motion.div {...heroReveal(reduced, 0.05)} className="status-pill">
                 <span className="status-dot" /> Open to opportunities
               </motion.div>
-              <motion.p {...reveal(reduced, 0.12)} className="eyebrow hero__eyebrow">
+              <motion.p {...heroReveal(reduced, 0.12)} className="eyebrow hero__eyebrow">
                 Computer science and business systems
               </motion.p>
-              <motion.h1 {...reveal(reduced, 0.18)} id="hero-title">
+              <motion.h1 {...heroReveal(reduced, 0.18)} id="hero-title">
                 CURIOUS.
                 <br />
                 BUILDING.
@@ -367,7 +382,7 @@ export default function Home() {
                   ALWAYS <em>LEARNING.</em>
                 </span>
               </motion.h1>
-              <motion.p {...reveal(reduced, 0.24)} className="hero__lead">
+              <motion.p {...heroReveal(reduced, 0.24)} className="hero__lead">
                 I build practical software, intelligent systems, and experiences that solve real problems.
               </motion.p>
               <div className="hero__actions">
@@ -407,7 +422,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <motion.div {...reveal(reduced, 0.22)} className="hero__diagram" aria-hidden="true">
+            <motion.div {...heroReveal(reduced, 0.22)} className="hero__diagram" aria-hidden="true">
               <div ref={heroOrbitOneRef} className="hero__orbit hero__orbit--one parallax-layer" />
               <div ref={heroOrbitTwoRef} className="hero__orbit hero__orbit--two parallax-layer" />
               <motion.div
