@@ -332,7 +332,7 @@ export default function Home() {
                 jumpTo("#contact");
               }}
             >
-              LET’S CONNECT <ArrowUpRight size={12} />
+              LET’S CONNECT <ArrowUpRight size={13} />
             </a>
           </nav>
           <div className="site-nav__controls">
@@ -381,7 +381,7 @@ export default function Home() {
                 </button>
                 <a
                   className="button button--ghost"
-                  href="/kartiknilekani-resume.pdf?v=2"
+                  href="/kartiknilekani-resume.pdf?v=3"
                   target="_blank"
                   rel="noopener noreferrer"
                   download="kartiknilekani-resume.pdf"
@@ -504,15 +504,6 @@ export default function Home() {
             className="contact-page-section"
             aria-labelledby="contact-title"
           >
-            <div className="hud-floor" aria-hidden="true" />
-            <div className="hud-reticle" aria-hidden="true">
-              <i className="a" />
-              <i className="b" />
-              <i className="c" />
-              <i className="d" />
-            </div>
-            <div className="hud-rule" aria-hidden="true" />
-
             <div className="hud-main">
               <p className="hud-tag">
                 <span className="hud-pulse" aria-hidden="true" />

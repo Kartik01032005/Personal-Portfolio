@@ -85,3 +85,30 @@
 - [x] Update TASKS.md and documentation
 - [x] Compile comprehensive final report
 
+## Phase 9 — Vercel Deployment Compatibility & Production Architecture
+- [x] Audit Next.js version (16.4.3 / Turbopack 16.4.6) and React 19 compatibility
+- [x] Verify zero-config Vercel build compatibility (`npm run build` with Turbopack)
+- [x] Audit Next.js production server startup (`next start -p 3456`) and dynamic routes
+- [x] Verify custom 404 page rendering on direct invalid URL access (`/nonexistent-route`)
+- [x] Verify Contact API route (`/api/contact`) validation, rate limiting, and honeypot
+- [x] Verify environment variables handling (`.env.example` clean, secrets protected in `.gitignore`)
+- [x] Verify static asset paths (`/certificates/*.pdf`, `/images/projects/*`, `/images/kartik-intro.mp4`)
+- [x] Author comprehensive Vercel deployment guide (`docs/VERCEL_DEPLOYMENT.md`)
+
+## Phase 10 — Full Device Responsiveness & Layout Architecture
+- [x] Verify no horizontal scroll across all breakpoints (320px, 360px, 375px, 390px, 414px, 430px, 600px, 768px, 820px, 1024px, 1280px, 1366px, 1440px, 1600px, 1920px, Ultrawide)
+- [x] Enforce 2 cards per row for Projects on mobile with equal card sizing and line-clamped typography
+- [x] Enforce 2 cards per row for Certifications on mobile with initial top 4 visible cards
+- [x] Implement centered expandable dropdown ("VIEW MORE" / "VIEW LESS") below certification grid
+- [x] Eliminate right-side blank space on mobile horizontal stages (`width: 100%`, flex column container)
+- [x] Center align HUD action buttons (GitHub, LinkedIn, Mail) in Contact section on mobile
+- [x] Audit tablet and desktop responsive behavior (balanced grid layouts, fluid typography)
+- [x] Author comprehensive responsive design audit report (`docs/RESPONSIVE_DESIGN_AUDIT.md`)
+
+## Phase 11 — Production Readiness Scorecard & Verification
+- [x] Validate zero TypeScript compiler errors (`npm run check` / `tsc --noEmit`)
+- [x] Validate zero production Turbopack build errors (`npm run build`)
+- [x] Verify HTTP security response headers (HSTS, X-Frame-Options, CSP-ready, X-Content-Type-Options)
+- [x] Verify SEO foundation (Schema.org Person JSON-LD, OpenGraph, Twitter Cards, sitemap.xml, robots.txt)
+- [x] Author production readiness scorecard and operational runbook (`docs/PRODUCTION_READINESS.md`)
+

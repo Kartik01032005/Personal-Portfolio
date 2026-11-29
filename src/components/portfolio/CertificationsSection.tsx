@@ -10,7 +10,15 @@ import {
   MotionValue,
   Variants,
 } from "framer-motion";
-import { ArrowUpRight, Award, Shield, Code, Cloud } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  Shield,
+  Code,
+  Cloud,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import { certifications, Certification } from "@/data/portfolio";
 
 const headingWordVariants: Variants = {
@@ -106,12 +114,14 @@ function HorizontalCertCard({
   total,
   scrollYProgress,
   isMobile,
+  isHiddenOnMobile,
 }: {
   cert: Certification;
   index: number;
   total: number;
   scrollYProgress: MotionValue<number>;
   isMobile: boolean;
+  isHiddenOnMobile?: boolean;
 }) {
   const reduced = useReducedMotion();
 
@@ -130,10 +140,11 @@ function HorizontalCertCard({
 
   const isAlgoCard = cert.name.toLowerCase().includes("algorithmic trading");
   const cardClassName = `cert-ref-card ${isAlgoCard ? "cert-ref-card--algo" : ""}`;
+  const wrapClassName = `cert-horizontal-card-wrap ${isHiddenOnMobile ? "cert-card-wrap--hidden-mobile" : ""}`;
 
   if (isMobile || reduced) {
     return (
-      <div className="cert-horizontal-card-wrap">
+      <div className={wrapClassName}>
         <article className={cardClassName}>
           <CertCardInner cert={cert} />
         </article>
@@ -143,7 +154,7 @@ function HorizontalCertCard({
 
   return (
     <motion.div
-      className="cert-horizontal-card-wrap"
+      className={wrapClassName}
       style={{
         scale,
       }}
@@ -161,7 +172,18 @@ export function CertificationsSection() {
   const [maxScrollDistance, setMaxScrollDistance] = useState(0);
   const [activeCardIndex, setActiveCardIndex] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const reduced = useReducedMotion();
+
+  const handleToggle = () => {
+    if (isExpanded) {
+      const section = document.getElementById("certifications");
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    setIsExpanded((prev) => !prev);
+  };
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -334,20 +356,42 @@ export function CertificationsSection() {
         <div className="cert-horizontal-stage">
           <motion.div
             ref={trackRef}
-            className="cert-horizontal-track"
+            className={`cert-horizontal-track ${isExpanded ? "is-expanded" : ""}`}
             style={isMobile || reduced ? undefined : { x: smoothX }}
           >
-            {certifications.map((cert: Certification, index: number) => (
-              <HorizontalCertCard
-                key={cert.name}
-                cert={cert}
-                index={index}
-                total={certifications.length}
-                scrollYProgress={scrollYProgress}
-                isMobile={isMobile}
-              />
-            ))}
+            {certifications.map((cert: Certification, index: number) => {
+              const isHiddenOnMobile = !isExpanded && index >= 4;
+              return (
+                <HorizontalCertCard
+                  key={cert.name}
+                  cert={cert}
+                  index={index}
+                  total={certifications.length}
+                  scrollYProgress={scrollYProgress}
+                  isMobile={isMobile}
+                  isHiddenOnMobile={isHiddenOnMobile}
+                />
+              );
+            })}
           </motion.div>
+
+          {/* Mobile Only: View More / View Less dropdown toggle button */}
+          <div className="cert-toggle-wrap">
+            <button
+              type="button"
+              className="cert-toggle-btn"
+              onClick={handleToggle}
+              aria-expanded={isExpanded}
+              aria-label={isExpanded ? "View less certificates" : "View more certificates"}
+            >
+              <span>{isExpanded ? "View Less" : "View More"}</span>
+              {isExpanded ? (
+                <ChevronUp className="cert-toggle-icon" size={15} />
+              ) : (
+                <ChevronDown className="cert-toggle-icon" size={15} />
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </section>
