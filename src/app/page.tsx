@@ -282,7 +282,16 @@ export default function Home() {
     if (typeof window === "undefined") return;
     if (selectedProject) {
       window.__lenis?.stop();
+      document.body.classList.add("modal-open");
+      document.documentElement.classList.add("modal-open");
+      return () => {
+        document.body.classList.remove("modal-open");
+        document.documentElement.classList.remove("modal-open");
+        window.__lenis?.start();
+      };
     } else {
+      document.body.classList.remove("modal-open");
+      document.documentElement.classList.remove("modal-open");
       window.__lenis?.start();
     }
   }, [selectedProject]);
@@ -770,6 +779,11 @@ export default function Home() {
             data-lenis-prevent
             role="presentation"
             onClick={() => setSelectedProject(null)}
+            onTouchMove={(e) => {
+              if (e.target === e.currentTarget) {
+                e.preventDefault();
+              }
+            }}
           >
             <motion.div
               {...(reduced
@@ -785,6 +799,9 @@ export default function Home() {
               aria-modal="true"
               aria-labelledby="case-title"
               onClick={(e) => e.stopPropagation()}
+              onTouchMove={(e) => {
+                e.stopPropagation();
+              }}
             >
               <button
                 className="modal-close"

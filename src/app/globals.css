@@ -3191,6 +3191,30 @@ html.dark .cert-progress-track {
     grid-template-columns: 1fr;
   }
 
+  /* Mobile modal scroll containment: isolate background from scrolling */
+  html.modal-open,
+  body.modal-open {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
+  }
+
+  .modal-backdrop {
+    overflow: hidden !important;
+    overscroll-behavior: contain !important;
+    touch-action: none !important;
+  }
+
+  .case-modal {
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y !important;
+  }
+
   .site-footer {
     align-items: start;
     flex-direction: column;
